@@ -6,7 +6,6 @@ import {
   Building2,
   ShieldCheck,
   TrendingUp,
-  Coins,
   Landmark,
   CheckCircle2,
   ArrowRight,
@@ -14,83 +13,89 @@ import {
   PhoneCall,
   PieChart,
   Compass,
+  GraduationCap,
+  Briefcase,
 } from "lucide-react";
 
 export default function HomePage() {
+  const { founder, directors } = siteConfig.leadership;
+
   const services = [
     {
-      title: "Mutual Funds & SIP Planning",
-      tag: "Flagship Wealth",
-      desc: "Disciplined goal-based wealth creation through curated mutual fund portfolios, systematic investment plans (SIPs), and risk-aligned asset allocation.",
+      title: "Business, MSME & Equipment Loans",
+      tag: "Loan Services • Enterprise",
+      desc: "Structured commercial credit solutions empowering enterprises, traders, and agricultural ventures with growth and working capital.",
       points: [
-        "Goal-mapped SIPs for wealth creation, education & milestones",
-        "Diversified equity, hybrid & debt fund selection",
-        "Periodic portfolio review and rebalancing guidance",
+        "Business Loan & MSME Loan structuring",
+        "Machinery & Equipment Finance for capacity expansion",
+        "Agricultural Loan & tailored institutional credit matching",
       ],
-      icon: TrendingUp,
+      icon: Landmark,
       highlight: true,
     },
     {
-      title: "Portfolio & Fixed Income Advisory",
-      tag: "Investment Strategy",
-      desc: "Balanced portfolio structuring combining growth-oriented investments with stable fixed-income avenues for long-term capital preservation.",
+      title: "Home, Property, Education & Personal Loans",
+      tag: "Loan Services • Retail",
+      desc: "Comprehensive retail financing with transparent documentation and smooth bank coordination for families and individuals.",
       points: [
-        "Risk-adjusted asset allocation for individuals & families",
-        "Fixed income, bonds & capital-protection strategies",
-        "Transparent performance tracking and advisory support",
-      ],
-      icon: PieChart,
-      highlight: false,
-    },
-    {
-      title: "Business & MSME Loans",
-      tag: "Growth Capital",
-      desc: "Structured business financing solutions connecting enterprises and MSMEs with leading banks and NBFCs for expansion and operational liquidity.",
-      points: [
-        "Working capital (CC / OD), term loans & equipment finance",
-        "MSME & collateral-light business credit structuring",
-        "End-to-end documentation & bank coordination",
-      ],
-      icon: Landmark,
-      highlight: false,
-    },
-    {
-      title: "Home Loan & Loan Against Property",
-      tag: "Property Finance",
-      desc: "Unlock competitive housing finance or monetize residential and commercial property assets with favourable interest rates and tenures.",
-      points: [
-        "New home purchase, construction & balance transfer loans",
-        "High-value Loan Against Property (LAP) for personal or business use",
-        "Smooth legal, technical & sanction coordination",
+        "Home Loan & Loan Against Property (LAP)",
+        "Personal Loan & Education Loan for higher studies",
+        "Used Car Loan & competitive balance-transfer options",
       ],
       icon: Building2,
       highlight: false,
     },
     {
-      title: "Tax-Saving & Retirement Planning",
-      tag: "Long-Term Security",
-      desc: "Proactive financial planning designed to optimize tax efficiency while building a dependable, inflation-resilient retirement corpus.",
+      title: "Wealth Management Services",
+      tag: "Wealth Strategy",
+      desc: "Holistic, risk-aware financial planning built around your life milestones, cash flows, and multi-generational continuity.",
       points: [
-        "Tax-efficient ELSS & long-term wealth accumulation",
-        "Structured post-retirement income & corpus planning",
-        "Family financial protection and contingency readiness",
+        "Financial Planning & Investment Management",
+        "Tax Planning & structured Retirement Planning",
+        "Estate Planning for long-term family wealth preservation",
       ],
-      icon: ShieldCheck,
+      icon: TrendingUp,
       highlight: false,
     },
     {
-      title: "Financial & Credit Structuring",
-      tag: "Bespoke Advisory",
-      desc: "Comprehensive financial consulting to streamline existing liabilities, improve credit readiness, and align borrowing with investment goals.",
+      title: "Asset Management Services",
+      tag: "Portfolio & Protection",
+      desc: "Diversified multi-asset allocation balancing growth, stability, and financial protection across market cycles.",
       points: [
-        "Debt consolidation & repayment optimization strategies",
-        "Financial profiling for smoother bank & NBFC approvals",
-        "Personal, professional & enterprise advisory support",
+        "Equities, Commodities & Fixed Income instruments",
+        "Mutual Funds & comprehensive Insurance coverage",
+        "Alternative Investments aligned to your risk profile",
       ],
-      icon: Coins,
+      icon: PieChart,
+      highlight: false,
+    },
+    {
+      title: "Education & Career Consulting",
+      tag: "Academic & Career",
+      desc: "Informed, structured guidance helping students and professionals navigate academic choices and long-term career pathways.",
+      points: [
+        "Higher education & institutional pathway consulting",
+        "Career alignment & financial planning for studies",
+        "Personalized mentoring for aspiring professionals",
+      ],
+      icon: GraduationCap,
+      highlight: false,
+    },
+    {
+      title: "Individual, Student & Corporate Trainings",
+      tag: "Professional Training",
+      desc: "Practical, industry-backed workshops and skill programs delivered with nearly two decades of global banking experience.",
+      points: [
+        "Financial literacy & career-readiness sessions for students",
+        "Risk, compliance & AML awareness for corporate teams",
+        "Customized upskilling modules for working professionals",
+      ],
+      icon: Briefcase,
       highlight: false,
     },
   ];
+
+  const boardPreview = [founder, ...directors];
 
   return (
     <div className="relative">
@@ -144,10 +149,10 @@ export default function HomePage() {
             <h1 className="text-[28px] sm:text-[38px] md:text-[46px] lg:text-[52px] font-serif font-bold text-[#172B23] tracking-normal leading-[1.24] sm:leading-[1.22] md:leading-[1.20]">
               Strategic <br />
               <span className="text-[#C59938] font-serif font-bold">
-                Investment &amp; Loan
+                Loans, Wealth &amp;
               </span>{" "}
               <br />
-              Advisory You Can Trust
+              Advisory Excellence
             </h1>
 
             {/* Second Short Gold Decorative Divider */}
@@ -155,15 +160,15 @@ export default function HomePage() {
 
             {/* Descriptive Paragraph */}
             <p className="text-[12px] sm:text-[14px] md:text-[15.5px] text-[#41544B] leading-[1.62] font-body max-w-[280px] sm:max-w-[420px] md:max-w-xl">
-              Empowering families, professionals, and businesses to build lasting wealth and access structured capital. Led by{" "}
+              Empowering individuals, entrepreneurs, and businesses with practical financial solutions. Led by Founder &amp; Director{" "}
               <strong className="text-[#172B23] font-semibold">
-                {siteConfig.leadership.founder.name}
+                {founder.name}
               </strong>
-              , we deliver disciplined{" "}
+              , backed by{" "}
               <strong className="text-[#B88728] font-semibold">
-                Investment Planning
-              </strong>
-              , Mutual Funds, and tailored Business &amp; Personal Loans across India.
+                19+ years
+              </strong>{" "}
+              of global banking experience across HDFC Bank, Bank of America, and Standard Chartered.
             </p>
 
             {/* Buttons */}
@@ -206,10 +211,10 @@ export default function HomePage() {
                 </div>
                 <div>
                   <div className="text-base sm:text-2xl md:text-3xl font-serif font-bold text-[#172B23] leading-tight">
-                    Trusted
+                    19+ Yrs
                   </div>
                   <div className="text-[9.5px] sm:text-xs md:text-sm text-[#586C62] mt-0.5 leading-tight font-nav">
-                    Client-First Advisory
+                    Global Banking Pedigree
                   </div>
                 </div>
               </div>
@@ -221,10 +226,10 @@ export default function HomePage() {
                 </div>
                 <div>
                   <div className="text-base sm:text-2xl md:text-3xl font-serif font-bold text-[#172B23] leading-tight">
-                    360°
+                    5 Core
                   </div>
                   <div className="text-[9.5px] sm:text-xs md:text-sm text-[#586C62] mt-0.5 leading-tight font-nav">
-                    Investments &amp; Loans
+                    Advisory &amp; Training Pillars
                   </div>
                 </div>
               </div>
@@ -236,10 +241,10 @@ export default function HomePage() {
                 </div>
                 <div>
                   <div className="text-base sm:text-2xl md:text-3xl font-serif font-bold text-[#172B23] leading-tight">
-                    End-to-End
+                    APAC • EMEA
                   </div>
                   <div className="text-[9.5px] sm:text-xs md:text-sm text-[#586C62] mt-0.5 leading-tight font-nav">
-                    Planning to Execution
+                    Risk, Compliance &amp; Strategy
                   </div>
                 </div>
               </div>
@@ -258,24 +263,24 @@ export default function HomePage() {
             <div className="space-y-3 text-center lg:text-left">
               <div className="flex items-center justify-center lg:justify-start gap-2 flex-wrap">
                 <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#C6A15B] text-[#132A21]">
-                  Holistic Wealth &amp; Credit
+                  Global Banking Pedigree
                 </span>
                 <span className="text-xs text-[#E9CB87] tracking-widest uppercase font-nav">
-                  Tailored Financial Solutions
+                  MBA (Finance) • CAME • NCFM • FRM Level I • KYC &amp; AML
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white tracking-normal leading-[1.3]">
-                Integrated Investment Planning &amp; Customized Loan Solutions Under One Roof
+                Informed Financial Decisions, Risk Mitigation &amp; Sustainable Growth
               </h2>
               <p className="text-sm text-[#D7E6DF] max-w-3xl leading-relaxed">
-                Whether you are building long-term family wealth through mutual funds and structured portfolios, or arranging timely capital for business expansion and property acquisition, {siteConfig.brand.legalName} guides every step with clarity and transparency.
+                With extensive international exposure across Indian, APAC, EMEA, and Middle East markets, {siteConfig.brand.legalName} brings institutional risk management, regulatory compliance, and practical strategic advice to every loan, wealth, and asset mandate.
               </p>
             </div>
 
             <div className="shrink-0">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-gradient-to-r from-[#DFB963] to-[#C6A15B] hover:brightness-105 text-[#132A21] text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-[#C6A15B]/20"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-gradient-to-r from-[#DFB963] to-[#C6A15B] hover:brightness-105 hover:-translate-y-0.5 text-[#132A21] text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-[#C6A15B]/20"
               >
                 <span>Schedule a Consultation</span>
                 <ArrowRight className="w-4 h-4 text-[#132A21]" />
@@ -291,13 +296,13 @@ export default function HomePage() {
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16 space-y-2 sm:space-y-3">
             <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#8C6D2B] font-bold font-nav">
-              Comprehensive Financial Suite
+              Comprehensive Advisory Suite
             </span>
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#172B23] px-2 tracking-normal leading-[1.3] sm:leading-[1.28]">
-              Investment &amp; Loan Solutions Built Around Your Financial Goals
+              Loans, Wealth, Asset Management, Consulting &amp; Trainings
             </h3>
             <p className="text-xs sm:text-sm md:text-base text-[#41544B] px-2">
-              From disciplined wealth creation and tax-efficient investments to structured business, MSME, and property financing.
+              Integrated financial and advisory services engineered for individuals, students, entrepreneurs, and corporate enterprises.
             </p>
           </div>
 
@@ -369,30 +374,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 4: LEADERSHIP / ADVISORY PREVIEW - DEEP EMERALD */}
+      {/* SECTION 4: LEADERSHIP / BOARD PREVIEW - DEEP EMERALD */}
       <section className="py-20 bg-[#0F3D2E] text-white border-b border-[#C6A15B]/25 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Narrative */}
             <div className="lg:col-span-5 space-y-6">
               <span className="text-xs uppercase tracking-[0.25em] text-[#D6B265] font-semibold font-nav">
-                Leadership &amp; Stewardship
+                Board &amp; Leadership
               </span>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white tracking-normal leading-[1.3] sm:leading-[1.26]">
-                Guided by Clarity, Integrity &amp; Client-First Financial Advisory
+                Guided by Global Banking Rigour &amp; Corporate Governance
               </h2>
               <p className="text-sm text-[#D7E6DF] leading-relaxed">
-                {siteConfig.brand.legalName} was established with a clear purpose: helping individuals and businesses make sound investment decisions and secure the right financing without confusion or hidden complexity.
+                Founded by {founder.name}, a seasoned banking professional with over 19 years across HDFC Bank, Bank of America, and Standard Chartered spanning India, APAC, EMEA, and the Middle East.
               </p>
               <p className="text-sm text-[#B5CEC2] leading-relaxed">
-                Under the leadership of {siteConfig.leadership.founder.name}, every client mandate blends disciplined wealth planning with practical bank and NBFC coordination.
+                Together with our Board of Directors—Kaustav Sengupta, Oindrila Mukherjee, and Dr. Vaskar Sarkar—we deliver strategic financial clarity backed by deep risk and compliance discipline.
               </p>
 
-              {/* Advisory Callout Box */}
+              {/* Philosophy Callout Box */}
               <div className="bg-[#164D3B]/90 rounded-lg p-3.5 border border-[#C6A15B]/35 flex items-start gap-3">
                 <Compass className="w-5 h-5 text-[#D6B265] shrink-0 mt-0.5" />
                 <p className="text-xs text-[#D7E6DF] leading-relaxed">
-                  <strong className="text-white">Unified Financial Desk:</strong> From personalized SIP portfolios to structured business and property loans, we support clients through every financial milestone.
+                  <strong className="text-white">Core Advisory Philosophy:</strong> Rooted in integrity, transparency, confidentiality, professional excellence, and long-term value creation.
                 </p>
               </div>
 
@@ -401,58 +406,50 @@ export default function HomePage() {
                   href="/about"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-xs font-semibold uppercase tracking-wider bg-[#164D3B] hover:bg-[#1D5B47] text-white border border-[#C6A15B]/45 transition-colors font-nav"
                 >
-                  <span>Read Leadership Profile</span>
+                  <span>Read Full Leadership &amp; Board Profiles</span>
                   <ArrowRight className="w-4 h-4 text-[#D6B265]" />
                 </Link>
               </div>
             </div>
 
-            {/* Right 2-Card Snapshot */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {/* Card 1: Subrata Malakar */}
-              <div className="group bg-[#164D3B] rounded-xl p-6 border border-white/10 flex flex-col items-center text-center hover:border-[#C6A15B]/60 hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-2xl">
-                <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#D6B265] bg-[#0B2B20] mb-4 relative shadow-lg flex items-center justify-center group-hover:ring-4 group-hover:ring-[#D6B265]/20 transition-all">
-                  {siteConfig.leadership.founder.imagePath ? (
-                    <Image
-                      src={siteConfig.leadership.founder.imagePath}
-                      alt={siteConfig.leadership.founder.name}
-                      fill
-                      className="object-cover"
-                    />
+            {/* Right 2x2 Board Snapshot */}
+            <div className="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-5">
+              {boardPreview.map((leader) => (
+                <div
+                  key={leader.name}
+                  className="group bg-[#164D3B] rounded-xl p-4 sm:p-5 border border-white/10 flex flex-col items-center text-center hover:border-[#C6A15B]/60 hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-2xl"
+                >
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#D6B265] bg-[#0B2B20] mb-3.5 relative shadow-lg flex items-center justify-center group-hover:ring-4 group-hover:ring-[#D6B265]/20 transition-all">
+                    {leader.imagePath ? (
+                      <Image
+                        src={leader.imagePath}
+                        alt={leader.name}
+                        fill
+                        className="object-cover object-top"
+                      />
+                    ) : (
+                      <span className="font-serif text-xl sm:text-2xl font-bold text-[#D6B265] tracking-wider">
+                        {leader.initials}
+                      </span>
+                    )}
+                  </div>
+                  <h4 className="text-sm sm:text-base font-serif font-bold text-white leading-snug">
+                    {leader.name}
+                  </h4>
+                  <p className="text-[10px] sm:text-[11px] text-[#D6B265] font-medium uppercase tracking-wider mt-1 font-nav">
+                    {leader.role}
+                  </p>
+                  {"shortBio" in leader ? (
+                    <p className="hidden sm:line-clamp-2 text-[11px] text-[#B5CEC2] mt-2 leading-relaxed">
+                      {leader.shortBio}
+                    </p>
                   ) : (
-                    <span className="font-serif text-2xl font-bold text-[#D6B265] tracking-wider">
-                      {siteConfig.leadership.founder.initials}
-                    </span>
+                    <p className="hidden sm:block text-[11px] text-[#B5CEC2] mt-2 leading-relaxed">
+                      Board of Directors • Governance &amp; Advisory
+                    </p>
                   )}
                 </div>
-                <h4 className="text-base font-serif font-bold text-white">
-                  {siteConfig.leadership.founder.name}
-                </h4>
-                <p className="text-[11px] text-[#D6B265] font-medium uppercase tracking-wider mt-0.5 font-nav">
-                  {siteConfig.leadership.founder.role}
-                </p>
-                <p className="text-xs text-[#B5CEC2] mt-2 line-clamp-3">
-                  {siteConfig.leadership.founder.shortBio}
-                </p>
-              </div>
-
-              {/* Card 2: Shobha Advisory Desk */}
-              <div className="group bg-[#164D3B] rounded-xl p-6 border border-white/10 flex flex-col items-center text-center hover:border-[#C6A15B]/60 hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-2xl">
-                <div className="w-24 h-24 rounded-full overflow-hidden border-2 border-[#D6B265] bg-[#0B2B20] mb-4 relative shadow-lg flex items-center justify-center group-hover:ring-4 group-hover:ring-[#D6B265]/20 transition-all">
-                  <span className="font-serif text-2xl font-bold text-[#D6B265] tracking-wider">
-                    {siteConfig.leadership.advisoryDesk.initials}
-                  </span>
-                </div>
-                <h4 className="text-base font-serif font-bold text-white">
-                  {siteConfig.leadership.advisoryDesk.name}
-                </h4>
-                <p className="text-[11px] text-[#D6B265] font-medium uppercase tracking-wider mt-0.5 font-nav">
-                  {siteConfig.leadership.advisoryDesk.role}
-                </p>
-                <p className="text-xs text-[#B5CEC2] mt-2 line-clamp-3">
-                  {siteConfig.leadership.advisoryDesk.shortBio}
-                </p>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -462,15 +459,15 @@ export default function HomePage() {
       <section className="py-16 bg-[#EDE8DC] text-[#172B23] border-t border-[#D9D1C0] text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#172B23]">
-            Ready to Grow Your Wealth or Secure the Right Loan?
+            Ready to Plan Your Loans, Wealth or Business Advisory?
           </h2>
           <p className="text-sm sm:text-base text-[#41544B]">
-            Share your investment goals or financing requirements with us. Our team will evaluate your financial profile and recommend a tailored roadmap.
+            Connect with our Rajarhat, Kolkata advisory desk. We review your profile confidentially and design a practical, strategic roadmap aligned with your goals.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4 font-nav">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-[#DFB963] to-[#C6A15B] text-[#132A21] shadow-xl shadow-[#C6A15B]/25 hover:brightness-105 transition-all"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-[#DFB963] to-[#C6A15B] text-[#132A21] shadow-xl shadow-[#C6A15B]/25 hover:brightness-105 hover:-translate-y-0.5 transition-all"
             >
               <span>Connect with an Advisor</span>
               <ArrowRight className="w-4 h-4 text-[#132A21]" />
@@ -480,7 +477,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 text-sm text-[#172B23] hover:text-[#8C6D2B] font-semibold px-6 py-3.5"
             >
               <PhoneCall className="w-4 h-4 text-[#B88728]" />
-              <span>Direct Hotline: {siteConfig.contact.phoneDisplay}</span>
+              <span>Office Desk: {siteConfig.contact.phoneDisplay}</span>
             </a>
           </div>
         </div>

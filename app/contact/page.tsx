@@ -11,6 +11,8 @@ import {
   ArrowRight,
   ShieldCheck,
   ExternalLink,
+  Copy,
+  Check,
 } from "lucide-react";
 
 export default function ContactPage() {
@@ -19,43 +21,60 @@ export default function ContactPage() {
     companyName: "",
     phone: "",
     email: "",
-    requirementType: "Mutual Funds & SIP Planning",
-    amountRange: "₹10 Lakhs - ₹25 Lakhs",
-    clientCategory: "Individual / Salaried Investor",
+    serviceVertical: "Loan Services",
+    specificService: "Business Loan / MSME Loan",
+    clientCategory: "Entrepreneur / Business Owner",
     message: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
-  const [waUrl, setWaUrl] = useState("");
+  const [mailtoUrl, setMailtoUrl] = useState("");
+  const [summaryText, setSummaryText] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const messageLines = [
-      `*New Financial Inquiry - ${siteConfig.brand.legalName}*`,
-      `---------------------------------------`,
-      `👤 *Name:* ${formData.fullName}`,
-      formData.companyName ? `🏢 *Company / Profession:* ${formData.companyName}` : null,
-      `📞 *Phone (WhatsApp):* ${formData.phone}`,
-      `✉️ *Email:* ${formData.email}`,
-      `💼 *Primary Requirement:* ${formData.requirementType}`,
-      `💰 *Estimated Investment / Loan:* ${formData.amountRange}`,
-      `🧭 *Client Profile:* ${formData.clientCategory}`,
-      formData.message ? `📝 *Goals / Notes:* ${formData.message}` : null,
-      `---------------------------------------`,
-      `_Sent via ${siteConfig.brand.shortName} Finadvisors consultation form_`,
+    const lines = [
+      `New Consultation Request - ${siteConfig.brand.legalName}`,
+      `--------------------------------------------------`,
+      `Name: ${formData.fullName}`,
+      formData.companyName ? `Company / Profession: ${formData.companyName}` : null,
+      `Contact Number: ${formData.phone}`,
+      `Email: ${formData.email}`,
+      `Service Vertical: ${formData.serviceVertical}`,
+      `Specific Requirement: ${formData.specificService}`,
+      `Client Profile: ${formData.clientCategory}`,
+      formData.message ? `Details / Goals: ${formData.message}` : null,
+      `--------------------------------------------------`,
     ]
       .filter(Boolean)
       .join("\n");
 
-    const encodedMessage = encodeURIComponent(messageLines);
-    const generatedUrl = `https://api.whatsapp.com/send?phone=${siteConfig.contact.whatsappNumber}&text=${encodedMessage}`;
+    const subject = encodeURIComponent(
+      `Consultation Inquiry: ${formData.serviceVertical} — ${formData.fullName}`
+    );
+    const body = encodeURIComponent(lines);
+    const generatedMailto = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
 
-    setWaUrl(generatedUrl);
+    setSummaryText(lines);
+    setMailtoUrl(generatedMailto);
     setSubmitted(true);
+    setCopied(false);
 
     if (typeof window !== "undefined") {
-      window.open(generatedUrl, "_blank", "noopener,noreferrer");
+      window.location.href = generatedMailto;
+    }
+  };
+
+  const handleCopySummary = async () => {
+    if (!summaryText || typeof navigator === "undefined") return;
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Ignore clipboard permission failures gracefully
     }
   };
 
@@ -70,18 +89,18 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center animate-fade-up">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-[#D6B265]/40 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#8F6B1D] shadow-sm mb-5">
             <Mail className="w-3.5 h-3.5 text-[#B88728]" />
-            <span>Confidential Financial Consultation</span>
+            <span>Confidential Advisory Consultation</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-serif font-bold text-[#172B23] tracking-normal max-w-4xl mx-auto leading-[1.3] sm:leading-[1.26]">
-            Plan Your Investments &amp; Loans with{" "}
-            <span className="text-[#B88728]">Trusted Advisors</span>
+            Connect with Our{" "}
+            <span className="text-[#B88728]">Rajarhat Advisory Desk</span>
           </h1>
 
           <div className="w-14 h-[2px] bg-[#D6B265] mx-auto mt-5 mb-5 rounded-full" />
 
           <p className="text-sm sm:text-base text-[#41544B] max-w-2xl mx-auto leading-relaxed">
-            Whether you want to start a disciplined SIP portfolio, optimize your existing investments, or secure a business, home, or property loan, our advisory desk is ready to assist.
+            Whether you need tailored loan structuring, wealth and asset management, education &amp; career consulting, or corporate trainings, {siteConfig.leadership.founder.name} and our advisory team are here to guide you.
           </p>
         </div>
       </section>
@@ -96,10 +115,10 @@ export default function ContactPage() {
                 Direct Touchpoints
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#172B23] mt-1">
-                Advisory Headquarters
+                Kolkata Office Headquarters
               </h2>
               <p className="text-xs sm:text-sm text-[#586C62] mt-2 leading-relaxed">
-                Reach out directly to {siteConfig.leadership.founder.name} and the {siteConfig.brand.shortName} Finadvisors desk for personalized investment and loan guidance.
+                Visit or reach out to {siteConfig.brand.legalName} during office hours for confidential financial advisory.
               </p>
             </div>
 
@@ -127,7 +146,7 @@ export default function ContactPage() {
                     <Phone className="w-5 h-5 text-[#B88728]" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#172B23]">Direct Phone &amp; WhatsApp</h3>
+                    <h3 className="text-sm font-bold text-[#172B23]">Office Phone</h3>
                     <a
                       href={siteConfig.contact.phoneHref}
                       className="text-sm font-bold text-[#B88728] hover:text-[#8F6B1D] hover:underline mt-1 block"
@@ -148,7 +167,7 @@ export default function ContactPage() {
                     <Mail className="w-5 h-5 text-[#B88728]" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#172B23]">Advisory Desk Email</h3>
+                    <h3 className="text-sm font-bold text-[#172B23]">Official Advisory Email</h3>
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
                       className="text-sm font-bold text-[#B88728] hover:text-[#8F6B1D] hover:underline mt-1 block break-all"
@@ -156,7 +175,7 @@ export default function ContactPage() {
                       {siteConfig.contact.email}
                     </a>
                     <p className="text-[11px] text-[#586C62] mt-0.5">
-                      Prompt response within 24 business hours
+                      Prompt response during business hours
                     </p>
                   </div>
                 </div>
@@ -167,58 +186,83 @@ export default function ContactPage() {
             <div className="p-5 rounded-xl bg-[#F4EFE6] border border-[#D6B265]/35 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold text-[#8F6B1D] uppercase tracking-wider">
                 <ShieldCheck className="w-4 h-4 text-[#B88728]" />
-                <span>Client Confidentiality Policy</span>
+                <span>Integrity &amp; Confidentiality</span>
               </div>
               <p className="text-xs text-[#586C62] leading-relaxed">
-                All personal financial statements, portfolio details, and loan applications shared with {siteConfig.brand.legalName} are handled with strict privacy and professional discretion.
+                Every inquiry and financial document shared with {siteConfig.brand.legalName} is protected under strict confidentiality, transparency, and regulatory governance standards.
               </p>
             </div>
 
             {/* Quick Highlights */}
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="bg-white/90 p-3.5 rounded-lg border border-[#E8DFCE] text-center">
-                <p className="text-xl font-serif font-bold text-[#172B23]">Wealth</p>
-                <p className="text-[11px] text-[#586C62] mt-0.5">Mutual Funds &amp; Portfolios</p>
+                <p className="text-xl font-serif font-bold text-[#172B23]">19+ Yrs</p>
+                <p className="text-[11px] text-[#586C62] mt-0.5">Global Banking Pedigree</p>
               </div>
               <div className="bg-white/90 p-3.5 rounded-lg border border-[#E8DFCE] text-center">
-                <p className="text-xl font-serif font-bold text-[#B88728]">Credit</p>
-                <p className="text-[11px] text-[#586C62] mt-0.5">Business, Home &amp; LAP Loans</p>
+                <p className="text-xl font-serif font-bold text-[#B88728]">5 Pillars</p>
+                <p className="text-[11px] text-[#586C62] mt-0.5">Loans, Wealth &amp; Training</p>
               </div>
             </div>
           </div>
 
-          {/* RIGHT COLUMN: ASSESSMENT INQUIRY FORM */}
+          {/* RIGHT COLUMN: CONSULTATION INQUIRY FORM */}
           <div className="lg:col-span-7">
             <div className="bg-white rounded-2xl p-6 sm:p-9 border border-[#D6B265]/40 shadow-xl shadow-[#0E3B2C]/8 relative">
               {submitted ? (
-                <div className="py-10 text-center space-y-5">
+                <div className="py-8 text-center space-y-5">
                   <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 flex items-center justify-center mx-auto shadow-sm">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="text-2xl font-serif font-bold text-[#172B23]">
-                    Opening WhatsApp with Your Details
+                    Consultation Inquiry Prepared
                   </h3>
                   <p className="text-sm text-[#586C62] max-w-md mx-auto leading-relaxed">
                     Thank you,{" "}
                     <span className="text-[#172B23] font-semibold">
                       {formData.fullName}
                     </span>
-                    . Your advisory inquiry has been formatted for WhatsApp so our team can assist you right away.
+                    . Your email application should open addressed to{" "}
+                    <strong className="text-[#172B23]">{siteConfig.contact.email}</strong>. You can also send it directly using the buttons below.
                   </p>
 
-                  {waUrl && (
-                    <div className="pt-2">
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    {mailtoUrl && (
                       <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0E3B2C] hover:bg-[#164D3B] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#0E3B2C]/25 transition-all"
+                        href={mailtoUrl}
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0E3B2C] hover:bg-[#164D3B] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#0E3B2C]/25 transition-all"
                       >
-                        <span>Click to Open WhatsApp Chat</span>
-                        <ExternalLink className="w-4 h-4 text-[#D6B265]" />
+                        <Mail className="w-4 h-4 text-[#D6B265]" />
+                        <span>Open Email App</span>
                       </a>
-                    </div>
-                  )}
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={handleCopySummary}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FAF6EE] hover:bg-[#F4ECE0] text-[#172B23] border border-[#D6B265]/50 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-4 h-4 text-emerald-700" />
+                          <span>Copied Details</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4 text-[#B88728]" />
+                          <span>Copy Inquiry Details</span>
+                        </>
+                      )}
+                    </button>
+
+                    <a
+                      href={siteConfig.contact.phoneHref}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#DFB963] to-[#C6A15B] text-[#132A21] font-bold text-xs uppercase tracking-wider transition-all"
+                    >
+                      <Phone className="w-4 h-4" />
+                      <span>Call {siteConfig.contact.phoneDisplay}</span>
+                    </a>
+                  </div>
 
                   <div className="pt-3">
                     <button
@@ -236,10 +280,10 @@ export default function ContactPage() {
                       Priority Consultation
                     </div>
                     <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#172B23]">
-                      Investment &amp; Loan Consultation Form
+                      Advisory &amp; Service Inquiry Form
                     </h3>
                     <p className="text-xs text-[#586C62] mt-1">
-                      Share your goals below to schedule a confidential discussion with our advisory desk.
+                      Share your requirement below to connect with {siteConfig.leadership.founder.name} and our advisory team.
                     </p>
                   </div>
 
@@ -272,7 +316,7 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, companyName: e.target.value })
                         }
-                        placeholder="e.g. Business Owner / Salaried"
+                        placeholder="e.g. Business Owner / Student / Corporate"
                         className="w-full bg-[#FAF6EE] border border-[#D8CEBA] focus:border-[#B88728] focus:ring-2 focus:ring-[#D6B265]/25 focus:bg-white rounded-lg px-3.5 py-2.5 text-sm text-[#172B23] placeholder-[#8A9891] outline-none transition-all shadow-inner"
                       />
                     </div>
@@ -280,7 +324,7 @@ export default function ContactPage() {
                     {/* Phone Number */}
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-[#31463D] mb-1.5">
-                        Contact Number (WhatsApp) <span className="text-red-500">*</span>
+                        Contact Number <span className="text-red-500">*</span>
                       </label>
                       <input
                         type="tel"
@@ -289,7 +333,7 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, phone: e.target.value })
                         }
-                        placeholder="e.g. +91 98XXX XXXXX"
+                        placeholder="e.g. +91 98300 XXXXX"
                         className="w-full bg-[#FAF6EE] border border-[#D8CEBA] focus:border-[#B88728] focus:ring-2 focus:ring-[#D6B265]/25 focus:bg-white rounded-lg px-3.5 py-2.5 text-sm text-[#172B23] placeholder-[#8A9891] outline-none transition-all shadow-inner"
                       />
                     </div>
@@ -313,62 +357,76 @@ export default function ContactPage() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {/* Requirement Type */}
+                    {/* Service Vertical */}
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-[#31463D] mb-1.5">
-                        Primary Requirement <span className="text-red-500">*</span>
+                        Service Vertical <span className="text-red-500">*</span>
                       </label>
                       <select
-                        value={formData.requirementType}
+                        value={formData.serviceVertical}
                         onChange={(e) =>
                           setFormData({
                             ...formData,
-                            requirementType: e.target.value,
+                            serviceVertical: e.target.value,
                           })
                         }
                         className="w-full bg-[#FAF6EE] border border-[#D8CEBA] focus:border-[#B88728] focus:ring-2 focus:ring-[#D6B265]/25 focus:bg-white rounded-lg px-3.5 py-2.5 text-sm text-[#172B23] outline-none transition-all"
                       >
-                        <option value="Mutual Funds & SIP Planning">
-                          Mutual Funds &amp; SIP Planning
+                        <option value="Loan Services">Loan Services</option>
+                        <option value="Wealth Management Services">
+                          Wealth Management Services
                         </option>
-                        <option value="Portfolio & Fixed Income Advisory">
-                          Portfolio &amp; Fixed Income Advisory
+                        <option value="Asset Management Services">
+                          Asset Management Services
                         </option>
-                        <option value="Business / MSME Loan">
-                          Business &amp; MSME Loan
+                        <option value="Education and Career Consulting">
+                          Education and Career Consulting
                         </option>
-                        <option value="Home Loan / Loan Against Property">
-                          Home Loan &amp; Loan Against Property (LAP)
-                        </option>
-                        <option value="Tax-Saving & Retirement Planning">
-                          Tax-Saving &amp; Retirement Planning
-                        </option>
-                        <option value="Personal Loan / Credit Structuring">
-                          Personal Loan / Credit Structuring
-                        </option>
-                        <option value="General Financial Consultation">
-                          General Financial Consultation
+                        <option value="Trainings (Individuals / Students / Corporate)">
+                          Trainings (Individuals / Students / Corporate)
                         </option>
                       </select>
                     </div>
 
-                    {/* Estimated Amount */}
+                    {/* Specific Service */}
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-[#31463D] mb-1.5">
-                        Estimated Investment / Loan Amount <span className="text-red-500">*</span>
+                        Specific Requirement <span className="text-red-500">*</span>
                       </label>
                       <select
-                        value={formData.amountRange}
+                        value={formData.specificService}
                         onChange={(e) =>
-                          setFormData({ ...formData, amountRange: e.target.value })
+                          setFormData({
+                            ...formData,
+                            specificService: e.target.value,
+                          })
                         }
                         className="w-full bg-[#FAF6EE] border border-[#D8CEBA] focus:border-[#B88728] focus:ring-2 focus:ring-[#D6B265]/25 focus:bg-white rounded-lg px-3.5 py-2.5 text-sm text-[#172B23] outline-none transition-all"
                       >
-                        <option value="Under ₹10 Lakhs">Under ₹10 Lakhs</option>
-                        <option value="₹10 Lakhs - ₹25 Lakhs">₹10 Lakhs - ₹25 Lakhs</option>
-                        <option value="₹25 Lakhs - ₹1 Crore">₹25 Lakhs - ₹1 Crore</option>
-                        <option value="₹1 Crore - ₹5 Crores">₹1 Crore - ₹5 Crores</option>
-                        <option value="₹5 Crores+">₹5 Crores+</option>
+                        <option value="Business Loan / MSME Loan">
+                          Business Loan / MSME Loan
+                        </option>
+                        <option value="Home Loan / Loan Against Property">
+                          Home Loan / Loan Against Property
+                        </option>
+                        <option value="Personal / Education / Used Car Loan">
+                          Personal / Education / Used Car Loan
+                        </option>
+                        <option value="Agricultural / Machinery & Equipment Loan">
+                          Agricultural / Machinery &amp; Equipment Finance
+                        </option>
+                        <option value="Financial / Investment / Tax / Retirement / Estate Planning">
+                          Financial / Tax / Retirement / Estate Planning
+                        </option>
+                        <option value="Equities / Mutual Funds / Fixed Income / Insurance / AIF">
+                          Equities / Mutual Funds / Fixed Income / Insurance
+                        </option>
+                        <option value="Education & Career Consulting">
+                          Education &amp; Career Consulting
+                        </option>
+                        <option value="Individual / Student / Corporate Training">
+                          Individual / Student / Corporate Training
+                        </option>
                       </select>
                     </div>
                   </div>
@@ -385,17 +443,17 @@ export default function ContactPage() {
                       }
                       className="w-full bg-[#FAF6EE] border border-[#D8CEBA] focus:border-[#B88728] focus:ring-2 focus:ring-[#D6B265]/25 focus:bg-white rounded-lg px-3.5 py-2.5 text-sm text-[#172B23] outline-none transition-all"
                     >
-                      <option value="Individual / Salaried Investor">
-                        Individual / Salaried Investor
+                      <option value="Entrepreneur / Business Owner">
+                        Entrepreneur / MSME Business Owner
                       </option>
-                      <option value="Self-Employed / Professional">
-                        Self-Employed / Independent Professional
+                      <option value="Individual / Salaried Professional">
+                        Individual / Salaried Professional
                       </option>
-                      <option value="MSME / Business Enterprise">
-                        MSME / Corporate Business Enterprise
+                      <option value="Student / Career Aspirant">
+                        Student / Career Aspirant
                       </option>
-                      <option value="Family Wealth / Retirement Goal">
-                        Family Wealth / Long-Term Retirement Goal
+                      <option value="Corporate / Institutional Team">
+                        Corporate / Institutional Organization
                       </option>
                     </select>
                   </div>
@@ -411,7 +469,7 @@ export default function ContactPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      placeholder="Share your investment horizon, preferred SIP/lump-sum plan, or loan purpose (business expansion, home purchase, working capital, etc.)."
+                      placeholder="Briefly describe your loan requirement, wealth/asset goals, education consulting query, or training needs."
                       className="w-full bg-[#FAF6EE] border border-[#D8CEBA] focus:border-[#B88728] focus:ring-2 focus:ring-[#D6B265]/25 focus:bg-white rounded-lg p-3 text-sm text-[#172B23] placeholder-[#8A9891] outline-none transition-all shadow-inner"
                     />
                   </div>
@@ -421,13 +479,13 @@ export default function ContactPage() {
                     type="submit"
                     className="w-full py-4 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-[#DFB258] via-[#CF9D38] to-[#BC8622] text-[#132A21] hover:brightness-105 hover:-translate-y-0.5 active:scale-[0.99] shadow-lg shadow-[#CF9D38]/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Request Confidential Consultation</span>
+                    <span>Send Confidential Inquiry</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
                   <div className="flex items-center justify-center gap-2 text-[11px] text-[#586C62] pt-1">
                     <Clock className="w-3.5 h-3.5 text-[#B88728]" />
-                    <span>All inquiries are reviewed directly by our senior advisory desk.</span>
+                    <span>{siteConfig.contact.officeHours}</span>
                   </div>
                 </form>
               )}
@@ -442,7 +500,7 @@ export default function ContactPage() {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-2">
             <div>
               <h3 className="text-xl font-serif font-bold text-[#172B23]">
-                Our Advisory Location
+                Find Us in Rajarhat, Kolkata
               </h3>
               <p className="text-xs text-[#586C62] mt-0.5">
                 {siteConfig.contact.fullAddress}

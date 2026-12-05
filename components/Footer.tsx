@@ -1,9 +1,11 @@
 import React from "react";
 import { BrandLogo } from "./BrandLogo";
 import { siteConfig } from "@/lib/siteConfig";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
 
 export function Footer() {
+  const { founder, directors } = siteConfig.leadership;
+
   return (
     <footer className="bg-[#072118] text-[#D7E6DF] border-t border-[#C5A059]/25 relative overflow-hidden">
       {/* Decorative ambient background blur */}
@@ -19,71 +21,72 @@ export function Footer() {
               {siteConfig.brand.legalName}
             </p>
             <p className="text-sm text-[#B5CEC2] leading-relaxed">
-              Trusted financial consultancy delivering strategic investment planning, mutual fund wealth advisory, and tailored business &amp; personal loan solutions across India.
+              Backed by 19+ years of global banking expertise across HDFC Bank, Bank of America, and Standard Chartered—delivering Loan Services, Wealth &amp; Asset Management, Consulting, and Professional Trainings.
             </p>
-            <div className="pt-2 flex items-center gap-2 text-xs text-[#DFC688] font-mono tracking-wider">
-              <span>INVEST</span> • <span>PROTECT</span> • <span>GROW</span>
+            <div className="pt-2 flex flex-wrap items-center gap-2 text-[11px] text-[#DFC688] font-mono tracking-wider">
+              <span>INTEGRITY</span> • <span>TRANSPARENCY</span> • <span>GROWTH</span>
             </div>
           </div>
 
           {/* Col 2: Services / Solutions */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4 border-l-2 border-[#C5A059] pl-3">
-              Advisory Solutions
+              Core Services
             </h3>
             <ul className="space-y-2.5 text-sm text-[#B5CEC2]">
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0" />
-                <span>Mutual Funds &amp; SIP Planning</span>
+              <li className="flex items-start gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0 mt-2" />
+                <span>Loan Services (Business, MSME, Home, LAP &amp; More)</span>
               </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0" />
-                <span>Portfolio &amp; Fixed Income Strategy</span>
+              <li className="flex items-start gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0 mt-2" />
+                <span>Wealth Management Services</span>
               </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0" />
-                <span>Business &amp; MSME Loans</span>
+              <li className="flex items-start gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0 mt-2" />
+                <span>Asset Management Services</span>
               </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0" />
-                <span>Home Loan &amp; Loan Against Property</span>
+              <li className="flex items-start gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0 mt-2" />
+                <span>Education &amp; Career Consulting</span>
               </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0" />
-                <span>Tax-Saving &amp; Retirement Planning</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0" />
-                <span>Financial &amp; Credit Structuring</span>
+              <li className="flex items-start gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C5A059]/70 shrink-0 mt-2" />
+                <span>Trainings for Individuals, Students &amp; Corporates</span>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Leadership & Governance */}
+          {/* Col 3: Board & Leadership */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4 border-l-2 border-[#C5A059] pl-3">
-              Leadership
+              Board &amp; Leadership
             </h3>
-            <ul className="space-y-3.5 text-sm text-[#B5CEC2]">
-              <li className="border-b border-white/10 pb-2.5">
-                <p className="text-white font-medium">{siteConfig.leadership.founder.name}</p>
+            <ul className="space-y-2.5 text-sm text-[#B5CEC2]">
+              <li className="border-b border-white/10 pb-2">
+                <p className="text-white font-medium">{founder.name}</p>
                 <p className="text-xs text-[#D6B265] mt-0.5">
-                  {siteConfig.leadership.founder.role} | {siteConfig.leadership.founder.badge}
+                  {founder.role} | 19+ Yrs Banking Exp
                 </p>
               </li>
-              <li>
-                <p className="text-white font-medium">{siteConfig.leadership.advisoryDesk.name}</p>
-                <p className="text-xs text-[#D6B265] mt-0.5">
-                  {siteConfig.leadership.advisoryDesk.role}
-                </p>
-              </li>
+              {directors.map((dir) => (
+                <li
+                  key={dir.name}
+                  className="flex items-center justify-between border-b border-white/5 pb-1.5 last:border-b-0"
+                >
+                  <span className="text-white/95 font-medium text-xs sm:text-sm">
+                    {dir.name}
+                  </span>
+                  <span className="text-[11px] text-[#D6B265]">{dir.role}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Col 4: Corporate Office */}
+          {/* Col 4: Kolkata Office */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4 border-l-2 border-[#C5A059] pl-3">
-              Advisory Office
+              Kolkata Office
             </h3>
             <div className="space-y-3 text-sm text-[#B5CEC2]">
               <div className="flex items-start gap-2.5">
@@ -92,11 +95,25 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#C5A059] shrink-0" />
-                <span>{siteConfig.contact.phoneDisplay}</span>
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="hover:text-[#D6B265] transition-colors"
+                >
+                  {siteConfig.contact.phoneDisplay}
+                </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#C5A059] shrink-0" />
-                <span className="break-all">{siteConfig.contact.email}</span>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="break-all hover:text-[#D6B265] transition-colors"
+                >
+                  {siteConfig.contact.email}
+                </a>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
+                <span className="text-xs">{siteConfig.contact.officeHours}</span>
               </div>
             </div>
           </div>

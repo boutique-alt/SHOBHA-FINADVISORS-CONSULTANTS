@@ -1,67 +1,97 @@
+export interface DirectorProfile {
+  name: string;
+  initials: string;
+  role: string;
+  imagePath: string | null;
+}
+
 export const siteConfig = {
   brand: {
     shortName: "SHOBHA",
     subTitle: "FINADVISORS & CONSULTANTS",
     legalName: "SHOBHA-FINADVISORS & CONSULTANTS PRIVATE LIMITED",
-    tagline: "INVEST • PROTECT • GROW",
-    specialtyBadge: "INVESTMENT & LOAN ADVISORY SPECIALISTS",
+    tagline: "INTEGRITY • TRANSPARENCY • VALUE CREATION",
+    specialtyBadge: "19+ YRS BANKING PEDIGREE • LOANS, WEALTH & ASSET ADVISORY",
     websiteUrl: "https://shobhafinadvisors.com",
   },
   contact: {
-    // Update these placeholders with Mr. Subrata Malakar's verified details
-    phoneDisplay: "+91 98XXX XXXXX",
-    phoneHref: "tel:+919800000000",
-    whatsappNumber: "919800000000",
-    email: "contact@shobhafinadvisors.com",
-    shortLocation: "Kolkata, West Bengal",
-    fullAddress: "Corporate Advisory Office, Kolkata, West Bengal, India",
-    officeHours: "Mon - Sat: 10:00 AM to 7:00 PM IST",
-    mapsQueryUrl: "https://maps.google.com/?q=Kolkata,+West+Bengal",
+    phoneDisplay: "033-46428352",
+    phoneHref: "tel:+913346428352",
+    // Set a 10/12-digit mobile number (e.g. "9198XXXXXXXX") if WhatsApp routing is added later
+    whatsappNumber: null as string | null,
+    email: "shobhafinadvisor@gmail.com",
+    shortLocation: "Rajarhat, Kolkata - 700136",
+    fullAddress:
+      "Sree Tower, Shop No. 3, Tentultala, Rajarhat, North 24 Parganas, Kolkata - 700136",
+    officeHours: "Monday to Saturday: 9:30 AM to 6:30 PM",
+    mapsQueryUrl:
+      "https://maps.google.com/?q=Sree+Tower+Tentultala+Rajarhat+Kolkata+700136",
     mapsEmbedUrl:
-      "https://maps.google.com/maps?q=Kolkata,%20West%20Bengal&t=&z=12&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=Tentultala,%20Rajarhat,%20Kolkata%20700136&t=&z=14&ie=UTF8&iwloc=&output=embed",
   },
   leadership: {
     founder: {
       name: "Mr. Subrata Malakar",
       initials: "SM",
       role: "Founder & Director",
-      badge: "Investment & Loan Advisory",
+      badge: "19+ Years Global Banking Expertise",
       headline:
-        "Founder & Director | Wealth Strategy, Investment Planning & Credit Advisory",
+        "19+ Years of Experience | Global Banking Expertise | Finance, Risk, Compliance & Business Advisory",
       subHeadline:
-        "Personalized Wealth Creation, Business Credit & Goal-Based Financial Planning",
-      shortBio:
-        "Guiding families, professionals, and MSMEs with disciplined investment planning and structured loan solutions.",
-      bioParagraphs: [
-        "Mr. Subrata Malakar leads SHOBHA-FINADVISORS & CONSULTANTS PRIVATE LIMITED with a clear mission: to bring transparent, goal-oriented investment advisory and hassle-free credit access to individuals, families, and growing businesses.",
-        "By combining deep practical understanding of mutual funds, fixed-income instruments, and asset allocation with end-to-end banking and NBFC loan coordination, he ensures every client receives balanced financial guidance—helping them grow wealth sustainably while securing capital at the right terms."
+        "Former Banking Professional across HDFC Bank, Bank of America & Standard Chartered",
+      credentials: [
+        "MBA (Finance)",
+        "CAME",
+        "NCFM",
+        "FRM Level I",
+        "KYC & AML Certified",
       ],
-      imagePath: null as string | null,
+      shortBio:
+        "19+ years across HDFC Bank, Bank of America & Standard Chartered in Finance, Risk, Compliance & Business Advisory.",
+      bioParagraphs: [
+        "I am a seasoned banking and financial services professional with over 19 years of experience across leading financial institutions, including HDFC Bank, Bank of America, and Standard Chartered. My expertise spans financial risk management, regulatory compliance, financial crime prevention, corporate governance, internal audit, and business transformation—with extensive exposure across Indian and international markets, including APAC, EMEA, and the Middle East.",
+        "I hold an MBA in Finance and am a Certified Anti-Money Laundering Expert (CAME), alongside professional credentials including NCFM, FRM Level I, and KYC & AML certification.",
+        "With nearly two decades of industry experience, my vision is to empower individuals, entrepreneurs, and businesses to make informed financial decisions, mitigate risks, and achieve sustainable growth through practical and strategic financial solutions. My philosophy is rooted in integrity, transparency, confidentiality, professional excellence, and long-term value creation.",
+      ],
+      imagePath: "/team/subrata-malakar.jpg" as string | null,
       strengths: [
         {
-          title: "Goal-Based Wealth Planning",
-          desc: "Structured SIP, mutual fund, and portfolio strategies tailored to life milestones and risk profiles.",
+          title: "19+ Years Global Banking Pedigree",
+          desc: "Experience across HDFC Bank, Bank of America & Standard Chartered covering India, APAC, EMEA & Middle East markets.",
         },
         {
-          title: "Business & Retail Loan Guidance",
-          desc: "End-to-end support across business loans, MSME finance, home loans, and loan against property.",
+          title: "Risk, Compliance & Governance",
+          desc: "Deep expertise in financial risk management, regulatory compliance, financial crime prevention & internal audit.",
         },
         {
-          title: "Documentation & Lender Alignment",
-          desc: "Clean financial profiling and coordination with banks and NBFCs for faster, smoother sanctions.",
+          title: "Strategic Financial Solutions",
+          desc: "Empowering individuals, entrepreneurs, and businesses across loans, wealth management, and asset allocation.",
         },
         {
-          title: "Long-Term Client Stewardship",
-          desc: "Ongoing portfolio reviews, tax-aware structuring, and transparent advisory built on trust.",
+          title: "Ethics & Long-Term Value",
+          desc: "Rooted in integrity, transparency, confidentiality, professional excellence, and sustainable wealth creation.",
         },
       ],
     },
-    advisoryDesk: {
-      name: "Shobha Advisory Desk",
-      initials: "SF",
-      role: "Investment & Credit Team",
-      shortBio:
-        "Dedicated execution for portfolio onboarding, documentation, and timely loan disbursement.",
-    },
+    directors: [
+      {
+        name: "Kaustav Sengupta",
+        initials: "KS",
+        role: "Director",
+        imagePath: null,
+      },
+      {
+        name: "Oindrila Mukherjee",
+        initials: "OM",
+        role: "Director",
+        imagePath: "/team/oindrila-mukherjee.jpg",
+      },
+      {
+        name: "Dr. Vaskar Sarkar",
+        initials: "VS",
+        role: "Director",
+        imagePath: "/team/vaskar-sarkar.jpg",
+      },
+    ] as DirectorProfile[],
   },
 } as const;

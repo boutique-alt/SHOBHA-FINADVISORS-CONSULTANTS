@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
+import { FloatingContactButton } from "@/components/FloatingContactButton";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.brand.legalName} | Investment & Loan Advisory`,
+  title: `${siteConfig.brand.legalName} | Loans, Wealth & Asset Advisory`,
   description:
-    "Strategic investment planning, mutual funds, wealth management, business loans, home loans, and financial consulting by SHOBHA-FINADVISORS & CONSULTANTS PRIVATE LIMITED, led by Mr. Subrata Malakar.",
+    "Led by Founder & Director Mr. Subrata Malakar (19+ years across HDFC Bank, Bank of America & Standard Chartered). Offering Loan Services, Wealth Management, Asset Management, Education & Career Consulting, and Corporate Trainings in Kolkata.",
   keywords: [
     "SHOBHA-FINADVISORS & CONSULTANTS PRIVATE LIMITED",
     "Subrata Malakar",
-    "Investment Advisory India",
-    "Mutual Funds & SIP Planning",
-    "Business & MSME Loans",
-    "Home Loan & Loan Against Property",
-    "Wealth Management & Financial Consulting",
-    "Kolkata Financial Advisor",
+    "Business Loan MSME Loan Kolkata",
+    "Home Loan Loan Against Property Rajarhat",
+    "Wealth Management Services",
+    "Asset Management Mutual Funds Insurance",
+    "Education and Career Consulting",
+    "Corporate and Financial Trainings",
   ],
   authors: [{ name: siteConfig.brand.legalName }],
   openGraph: {
@@ -49,7 +49,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />
-        <WhatsAppFloatingButton />
+        <FloatingContactButton />
       </body>
     </html>
   );
