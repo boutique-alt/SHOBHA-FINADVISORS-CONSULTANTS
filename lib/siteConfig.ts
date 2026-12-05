@@ -17,9 +17,9 @@ export const siteConfig = {
   contact: {
     phoneDisplay: "033-46428352",
     phoneHref: "tel:+913346428352",
-    whatsappDisplay: "+91 70050 37090",
-    whatsappNumber: "917005037090",
-    whatsappHref: "https://api.whatsapp.com/send?phone=917005037090",
+    whatsappDisplay: "+91 97410 88523",
+    whatsappNumber: "919741088523",
+    whatsappHref: "https://api.whatsapp.com/send?phone=919741088523",
     email: "shobhafinadvisor@gmail.com",
     shortLocation: "Rajarhat, Kolkata - 700136",
     fullAddress:
