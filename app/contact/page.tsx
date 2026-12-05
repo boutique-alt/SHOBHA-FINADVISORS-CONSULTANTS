@@ -28,6 +28,7 @@ export default function ContactPage() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [mailtoUrl, setMailtoUrl] = useState("");
   const [summaryText, setSummaryText] = useState("");
   const [copied, setCopied] = useState(false);
@@ -36,7 +37,7 @@ export default function ContactPage() {
     e.preventDefault();
 
     const lines = [
-      `New Consultation Request - ${siteConfig.brand.legalName}`,
+      `*New Consultation Request - ${siteConfig.brand.legalName}*`,
       `--------------------------------------------------`,
       `Name: ${formData.fullName}`,
       formData.companyName ? `Company / Profession: ${formData.companyName}` : null,
@@ -51,19 +52,23 @@ export default function ContactPage() {
       .filter(Boolean)
       .join("\n");
 
+    const generatedWa = `https://api.whatsapp.com/send?phone=${siteConfig.contact.whatsappNumber}&text=${encodeURIComponent(
+      lines
+    )}`;
     const subject = encodeURIComponent(
       `Consultation Inquiry: ${formData.serviceVertical} — ${formData.fullName}`
     );
-    const body = encodeURIComponent(lines);
+    const body = encodeURIComponent(lines.replaceAll("*", ""));
     const generatedMailto = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
 
-    setSummaryText(lines);
+    setSummaryText(lines.replaceAll("*", ""));
+    setWaUrl(generatedWa);
     setMailtoUrl(generatedMailto);
     setSubmitted(true);
     setCopied(false);
 
     if (typeof window !== "undefined") {
-      window.location.href = generatedMailto;
+      window.open(generatedWa, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -139,21 +144,32 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Phone Card */}
+              {/* Phone & WhatsApp Card */}
               <div className="bg-white rounded-xl p-5 sm:p-6 border border-[#E8DFCE] shadow-sm hover:border-[#D6B265]/60 hover:shadow-md transition-all">
                 <div className="flex items-start gap-4">
                   <div className="w-11 h-11 rounded-lg bg-[#FAF6EE] border border-[#D6B265]/40 flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5 text-[#B88728]" />
                   </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-[#172B23]">Office Phone</h3>
-                    <a
-                      href={siteConfig.contact.phoneHref}
-                      className="text-sm font-bold text-[#B88728] hover:text-[#8F6B1D] hover:underline mt-1 block"
-                    >
-                      {siteConfig.contact.phoneDisplay}
-                    </a>
-                    <p className="text-[11px] text-[#586C62] mt-0.5">
+                  <div className="space-y-1">
+                    <h3 className="text-sm font-bold text-[#172B23]">Office Phone &amp; WhatsApp</h3>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-bold">
+                      <a
+                        href={siteConfig.contact.phoneHref}
+                        className="text-[#B88728] hover:text-[#8F6B1D] hover:underline"
+                      >
+                        {siteConfig.contact.phoneDisplay} (Office)
+                      </a>
+                      <span className="text-[#D8CEBA]">|</span>
+                      <a
+                        href={siteConfig.contact.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#0E3B2C] hover:text-[#8F6B1D] hover:underline"
+                      >
+                        {siteConfig.contact.whatsappDisplay} (WhatsApp)
+                      </a>
+                    </div>
+                    <p className="text-[11px] text-[#586C62]">
                       {siteConfig.contact.officeHours}
                     </p>
                   </div>
@@ -215,25 +231,36 @@ export default function ContactPage() {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="text-2xl font-serif font-bold text-[#172B23]">
-                    Consultation Inquiry Prepared
+                    Opening WhatsApp Consultation
                   </h3>
                   <p className="text-sm text-[#586C62] max-w-md mx-auto leading-relaxed">
                     Thank you,{" "}
                     <span className="text-[#172B23] font-semibold">
                       {formData.fullName}
                     </span>
-                    . Your email application should open addressed to{" "}
-                    <strong className="text-[#172B23]">{siteConfig.contact.email}</strong>. You can also send it directly using the buttons below.
+                    . Your inquiry is ready to send via WhatsApp ({siteConfig.contact.whatsappDisplay}) or email ({siteConfig.contact.email}).
                   </p>
 
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    {waUrl && (
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#25D366]/25 transition-all"
+                      >
+                        <span>Open WhatsApp Chat</span>
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
+
                     {mailtoUrl && (
                       <a
                         href={mailtoUrl}
                         className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0E3B2C] hover:bg-[#164D3B] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#0E3B2C]/25 transition-all"
                       >
                         <Mail className="w-4 h-4 text-[#D6B265]" />
-                        <span>Open Email App</span>
+                        <span>Send via Email</span>
                       </a>
                     )}
 

@@ -20,9 +20,13 @@ export function FloatingContactButton() {
           ? "Chat on WhatsApp"
           : `Call ${siteConfig.contact.phoneDisplay}`
       }
-      className="group fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center justify-center w-13 h-13 rounded-full bg-gradient-to-br from-[#134B38] to-[#0B2B20] text-white ring-2 ring-[#D6B265] shadow-xl shadow-[#072118]/35 hover:scale-105 hover:-translate-y-0.5 transition-all font-nav"
+      className={`group fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 inline-flex items-center justify-center w-13 h-13 rounded-full bg-gradient-to-br ${
+        hasWhatsApp
+          ? "from-[#25D366] to-[#128C7E]"
+          : "from-[#134B38] to-[#0B2B20]"
+      } text-white ring-2 ring-[#D6B265] shadow-xl shadow-[#072118]/35 hover:scale-105 hover:-translate-y-0.5 transition-all font-nav`}
     >
-      <span className="hidden sm:block pointer-events-none absolute right-16 whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#0E3B2C] text-[#FAF6EE] border border-[#D6B265]/60 text-[11px] font-bold tracking-wider uppercase shadow-lg opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all">
+      <span className="hidden sm:block pointer-events-none absolute left-16 whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#0E3B2C] text-[#FAF6EE] border border-[#D6B265]/60 text-[11px] font-bold tracking-wider uppercase shadow-lg opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all">
         {hasWhatsApp
           ? "Chat on WhatsApp"
           : `Call ${siteConfig.contact.phoneDisplay}`}

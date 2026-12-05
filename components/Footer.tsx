@@ -95,12 +95,23 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#C5A059] shrink-0" />
-                <a
-                  href={siteConfig.contact.phoneHref}
-                  className="hover:text-[#D6B265] transition-colors"
-                >
-                  {siteConfig.contact.phoneDisplay}
-                </a>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <a
+                    href={siteConfig.contact.phoneHref}
+                    className="hover:text-[#D6B265] transition-colors"
+                  >
+                    {siteConfig.contact.phoneDisplay}
+                  </a>
+                  <span className="text-white/30">•</span>
+                  <a
+                    href={siteConfig.contact.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#D6B265] transition-colors"
+                  >
+                    {siteConfig.contact.whatsappDisplay} (WhatsApp)
+                  </a>
+                </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#C5A059] shrink-0" />

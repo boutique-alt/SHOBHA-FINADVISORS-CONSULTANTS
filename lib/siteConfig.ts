@@ -17,8 +17,9 @@ export const siteConfig = {
   contact: {
     phoneDisplay: "033-46428352",
     phoneHref: "tel:+913346428352",
-    // Set a 10/12-digit mobile number (e.g. "9198XXXXXXXX") if WhatsApp routing is added later
-    whatsappNumber: null as string | null,
+    whatsappDisplay: "+91 70050 37090",
+    whatsappNumber: "917005037090",
+    whatsappHref: "https://api.whatsapp.com/send?phone=917005037090",
     email: "shobhafinadvisor@gmail.com",
     shortLocation: "Rajarhat, Kolkata - 700136",
     fullAddress:
@@ -78,7 +79,7 @@ export const siteConfig = {
         name: "Kaustav Sengupta",
         initials: "KS",
         role: "Director",
-        imagePath: null,
+        imagePath: "/team/kaustav-sengupta.jpg",
       },
       {
         name: "Oindrila Mukherjee",
